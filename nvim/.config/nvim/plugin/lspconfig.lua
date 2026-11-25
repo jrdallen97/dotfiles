@@ -147,8 +147,6 @@ if vim.g.work_profile then
 
     -- Frontend
     'ts_ls',
-    'eslint',
-    'eslint_d',
     'prettierd',
     'cssls',
     'cssmodules_ls',

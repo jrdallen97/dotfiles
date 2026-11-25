@@ -19,32 +19,42 @@ cmd('SaveLocal', function()
 end, { nargs = 0, desc = 'mini.sessions: Save/create local session' })
 -- Load session (or delete with `<C-x>`)
 cmd('Sessions', function()
+  local name_width = 0
   require 'snacks.picker' {
     title = 'Sessions',
     finder = function()
-      local items = {}
-      for _, item in pairs(MiniSessions.detected or {}) do
-        table.insert(items, {
-          name = item.name,
-          type = item.type,
-          text = string.format('%s (%s)', item.name, item.type),
-        })
-      end
-      table.sort(items, function(a, b)
-        return a.type == b.type and a.name < b.name or a.type == 'local'
+      local sessions = vim.tbl_values(MiniSessions.detected)
+      table.sort(sessions, function(a, b)
+        local a_time = a.type == 'local' and math.huge or a.modify_time
+        local b_time = b.type == 'local' and math.huge or b.modify_time
+        return a_time > b_time
       end)
-      return items
+      name_width = 0
+      return vim.tbl_map(function(item)
+        name_width = math.max(name_width, vim.fn.strdisplaywidth(item.name))
+        return {
+          text = item.name,
+          type = item.type,
+          timestamp = os.date('%Y-%m-%d %H:%M', item.modify_time),
+        }
+      end, sessions)
     end,
-    format = 'text',
+    format = function(item)
+      local align = Snacks.picker.util.align
+      return {
+        { align(item.text, name_width + 2) },
+        { align(item.type, 8), 'Comment' },
+        { item.timestamp, 'Comment' },
+      }
+    end,
     layout = { hidden = { 'preview' } },
     confirm = function(_, item)
-      MiniSessions.read(item.name)
+      MiniSessions.read(item.text)
     end,
     actions = {
       delete_session = function(picker, item)
-        MiniSessions.delete(item.name)
-        -- Refresh items
-        picker:find { refresh = true }
+        MiniSessions.delete(item.text)
+        picker:refresh()
       end,
     },
     win = {
@@ -55,9 +65,9 @@ cmd('Sessions', function()
       },
       list = {
         keys = {
-          ['<C-x>'] = { 'delete_session', mode = { 'n', 'i' } },
+          ['<C-x>'] = 'delete_session',
         },
       },
     },
   }
-end, { nargs = 0, desc = 'mini.sessions: List sessions' })
+end, { desc = 'mini.sessions: List sessions' })
