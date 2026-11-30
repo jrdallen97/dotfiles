@@ -1,3 +1,4 @@
+local map = vim.keymap.set
 local cmd = vim.api.nvim_create_user_command
 
 -- Session management (read, write, delete)
@@ -17,7 +18,7 @@ end, { nargs = '?', desc = 'mini.sessions: Save/create session' })
 cmd('SaveLocal', function()
   MiniSessions.write('Session.vim', { force = true })
 end, { nargs = 0, desc = 'mini.sessions: Save/create local session' })
--- Load session (or delete with `<C-x>`)
+-- Session picker (`<C-x>` to delete)
 cmd('Sessions', function()
   local name_width = 0
   require 'snacks.picker' {
@@ -71,3 +72,5 @@ cmd('Sessions', function()
     },
   }
 end, { desc = 'mini.sessions: List sessions' })
+-- Also add a keymap
+map('n', '<leader>hs', '<cmd>Sessions<cr>', { desc = 'Sessions' })
