@@ -20,10 +20,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local picker = require 'snacks.picker'
 
     local function hover()
-      vim.lsp.buf.hover { border = 'solid' }
+      vim.lsp.buf.hover { border = 'rounded' }
     end
     local function signature_help()
-      vim.lsp.buf.signature_help { border = 'solid' }
+      vim.lsp.buf.signature_help { border = 'rounded' }
     end
     local code_action = require('tiny-code-action').code_action
 
