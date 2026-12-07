@@ -67,6 +67,7 @@ vim.pack.add {
   { src = 'https://github.com/folke/todo-comments.nvim' },
   { src = 'https://github.com/folke/which-key.nvim' },
   { src = 'https://github.com/gaoDean/autolist.nvim' },
+  { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
   { src = 'https://github.com/hat0uma/csvview.nvim' },
   { src = 'https://github.com/hedyhli/markdown-toc.nvim' },
   { src = 'https://github.com/kwkarlwang/bufjump.nvim' },

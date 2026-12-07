@@ -23,6 +23,9 @@ require('catppuccin').setup {
 
         -- Make markdown links look nicer when concealed
         ['@markup.link.label.markdown_inline'] = { fg = colors.blue, underline = true },
+
+        -- Darker background for Markdown headings and horizontal rules
+        MarkdownLine = { bg = colors.mantle },
       }
     end,
   },

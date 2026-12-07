@@ -1,6 +1,43 @@
 local markdown_types = { 'markdown', 'markdown.mdx', 'text', 'tex', 'plaintex', 'norg' }
 local markdown_augroup = vim.api.nvim_create_augroup('markdown-keybinds', { clear = true })
 
+do
+  local on = { enabled = true }
+  local off = { enabled = false }
+
+  local opts = {
+    render_modes = { 'n', 'i', 'c', 't' },
+
+    -- Don't replace characters, but add a bg to make them more visible
+    heading = {
+      enabled = true,
+      icons = {},
+      sign = false,
+      backgrounds = { 'MarkdownLine' },
+    },
+    anti_conceal = on,
+    bullet = on,
+    checkbox = on,
+    code = on,
+    dash = on,
+
+    -- Disable most features
+    document = off,
+    html = off,
+    indent = off,
+    inline_highlight = off,
+    latex = off,
+    link = off,
+    paragraph = off,
+    pipe_table = off,
+    quote = off,
+    sign = off,
+    yaml = off,
+  }
+
+  require('render-markdown').setup(opts)
+end
+
 -- Generate and update markdown table of contents
 require('mtoc').setup {
   -- Disabling auto-update doesn't work, so instead use an event/pattern that will never be triggered
