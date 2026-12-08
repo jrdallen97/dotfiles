@@ -45,6 +45,14 @@ require('snacks').setup {
       buffers = {
         current = false,
         layout = { hidden = { 'preview' } },
+        -- Apply sorting even when there's no search query
+        matcher = { sort_empty = true },
+        -- Copy lastused to the top level so we can use it for sorting
+        transform = function(item)
+          item.lastused = item.info.lastused
+        end,
+        -- Break recency ties using file path, then buffer ID
+        sort = { fields = { 'score:desc', 'lastused:desc', 'file', 'buf' } },
       },
       smart = {
         on_change = set_preview_title,
