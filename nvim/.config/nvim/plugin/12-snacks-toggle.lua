@@ -7,10 +7,16 @@ do
   Snacks.toggle.diagnostics(  ):map '<leader>td'
 
   -- Conceallevel (use `:set cole=` for values other than 2)
+  -- For markdown files, also toggle the render-markdown plugin
   Snacks.toggle.new({
     name = 'Conceal',
-    get = function()        return vim.o.conceallevel ~= 0          end,
-    set = function(enabled) vim.o.conceallevel = enabled and 2 or 0 end,
+    get = function() return vim.o.conceallevel ~= 0 end,
+    set = function(enabled)
+      vim.o.conceallevel = enabled and 2 or 0
+      if vim.bo.filetype == 'markdown' then
+        require('render-markdown').set_buf(enabled)
+      end
+    end,
   }):map '<leader>tc'
   -- Ruler (use `:set cc=` for custom values)
   Snacks.toggle.new({

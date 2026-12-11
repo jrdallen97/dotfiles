@@ -8,6 +8,9 @@ do
   local opts = {
     render_modes = { 'n', 'i', 'c', 't' },
 
+    -- Disable conceal when the plugin is disabled
+    win_options = { conceallevel = { default = 0 } },
+
     -- Don't replace characters, but add a bg to make them more visible
     heading = {
       enabled = true,
