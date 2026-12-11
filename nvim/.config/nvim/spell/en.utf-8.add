@@ -49,6 +49,8 @@ lua
 macOS
 mise
 mon
+multicursor
+multicursors
 mutex
 mutexes
 npm
@@ -88,6 +90,8 @@ v9
 vsplit
 wezterm
 whitespace
+worktree
+worktrees
 xl
 xmas
 zsh

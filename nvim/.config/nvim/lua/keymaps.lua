@@ -19,7 +19,6 @@ end
 -- Suppress mini.starter's query echo to avoid a hit-enter prompt
 map('<leader>hu', '<cmd>silent PackUpdate<CR>', 'Update check')
 map('<leader>hm', ':Mason<CR>', 'Mason')
-map('<leader>hr', ':restart<CR>', 'Restart')
 
 -- Jump to vim settings
 map('<leader>ev', ':tabe ~/.config/nvim/lua<CR>',                'Vim settings')

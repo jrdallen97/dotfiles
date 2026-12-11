@@ -1,12 +1,22 @@
 local map = vim.keymap.set
 
+-- Use mini.pick for built-in selection menus.
+vim.ui.select = require('mini.pick').ui_select
+
 -- Better Around/Inside textobjects
 --
 -- Examples:
---  - va)  - [V]isually select [A]round [)]paren
+--  - va)  - [V]isual [A]round [)]paren
 --  - yinq - [Y]ank [I]nside [N]ext [Q]uote
 --  - ci'  - [C]hange [I]nside [']quote
-require('mini.ai').setup { n_lines = 500 }
+require('mini.ai').setup {
+  n_lines = 500,
+  mappings = {
+    -- Don't overwrite built-in `al` (whole buffer) & `il` (inner line) mappings
+    around_last = 'aL',
+    inside_last = 'iL',
+  },
+}
 
 -- Highlight and trim trailing whitespace
 require('mini.trailspace').setup()
@@ -53,16 +63,17 @@ require('mini.bracketed').setup {
   treesitter = { suffix = '' },
   undo = { suffix = '' },
 }
--- Reset `]c` keymap in diff buffers
-vim.api.nvim_create_autocmd({ 'OptionSet', 'UIEnter' }, {
-  group = 'mini',
-  callback = function()
+-- Let `]c` fall back to default behaviour in diff mode
+local function comment_or_diff(key, direction)
+  return function()
     if vim.wo.diff then
-      vim.keymap.set('n', '[c', '[c', { buffer = true, remap = true })
-      vim.keymap.set('n', ']c', ']c', { buffer = true, remap = true })
+      return vim.cmd.normal { vim.v.count1 .. key, bang = true }
     end
-  end,
-})
+    MiniBracketed.comment(direction)
+  end
+end
+map('n', '[c', comment_or_diff('[c', 'backward'), { desc = 'Previous comment or diff change' })
+map('n', ']c', comment_or_diff(']c', 'forward'), { desc = 'Next comment or diff change' })
 
 -- Icon provider
 require('mini.icons').setup {

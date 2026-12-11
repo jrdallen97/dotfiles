@@ -1,8 +1,7 @@
 -- [[ User Commands ]]
 --  See `:help vim.api.nvim_create_user_command()`
-local map = function(name, cmd, opts)
-  opts = opts or {}
-  vim.api.nvim_create_user_command(name, cmd, opts)
+local map = function(name, cmd)
+  vim.api.nvim_create_user_command(name, cmd)
 end
 
 -- I often accidentally type `:Qa` when I mean `:qa`

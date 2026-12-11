@@ -26,8 +26,7 @@ require('snacks').setup {
   -- A modern fuzzy-finder to navigate the Neovim universe
   -- See `:help snacks-picker` and `:help snacks-picker-setup`
   picker = {
-    -- Replace `vim.ui.select` with the snacks picker
-    ui_select = true,
+    ui_select = false,
 
     layout = {
       -- Default to fullscreen (can still be overridden by source or at call level)

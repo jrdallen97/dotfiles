@@ -15,7 +15,7 @@ vim.bo.textwidth = 0
 
 -- Autosave after running :Mtoc
 vim.api.nvim_create_autocmd('CmdlineLeave', {
-  buffer = 0,
+  buf = 0,
   callback = function()
     if not vim.v.event.abort and vim.v.event.cmdtype == ':' and vim.fn.getcmdline() == 'Mtoc' then
       vim.schedule(vim.cmd.write)

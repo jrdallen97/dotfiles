@@ -12,6 +12,12 @@
     - [[#Marks]]
     - [[#Scrolling]]
 - [[#Editing]]
+    - [[#Operators]]
+    - [[#Multicursor]]
+    - [[#Formatting]]
+    - [[#Copy/paste]]
+    - [[#Increment/decrement]]
+    - [[#Undolist]]
 - [[#Insert mode]]
 - [[#Spellcheck]]
 - [[#Running/testing files]]
@@ -78,6 +84,7 @@
 - Toggles sit under the `<leader>t` prefix.
 - `<leader>?`: Show buffer-local keymaps (`which-key`)
 - `ga`: Print the ASCII value of the character under the cursor
+- `ZR`: `:restart`
 
 ## Movement
 
@@ -166,6 +173,8 @@ There are also some special marks:
 - `[<Space>`/`]<Space>`: Insert newline above/below cursor
 - `J`/`:join`: Join lines (also works with a visual range)
 
+### Operators
+
 Operators can operate over a motion or visual selection, or the last character can typically be repeated to operate on the current line. Examples:
 
 - `=`: Fix indentation
@@ -178,12 +187,24 @@ Operators can operate over a motion or visual selection, or the last character c
 - `gw`: The same as `gq`, but without moving the cursor
 - `<`/`>`: Shift text left/right
 
-Formatting:
+### Multicursor
+
+`:h multicursor`
+
+- `Q`: (NORMAL/VISUAL) Toggle multicursor at cursor position
+- `q=`: Toggle follow mode (movements/motions are repeated for each cursor)
+- `gQ`: Restore previous multicursor(s) (and the primary cursor location)
+- `<C-l>`: Clear multicursors
+- `[m`/`]m`: Jump to prev/next multicursor
+- `g<C-a>`: Insert ascending number at each multicursor location
+- `<C-click>`: Add/remove cursors
+
+### Formatting
 
 - `:Format`:   Format current file (`conform`)
 - `<leader>F`: Format current file (`conform`)
 
-Copy/paste:
+### Copy/paste
 
 - `p`: Paste after the cursor
 - `P`: Paste before the cursor
@@ -191,13 +212,13 @@ Copy/paste:
 - `P`: (VISUAL) Paste over selection without yanking previous contents
     - Especially useful when using something like `vi"` to select an entire string, for example.
 
-Increment/decrement:
+### Increment/decrement
 
 - `<C-a>`: Increment
 - `<C-x>`: Decrement
 - `g<C-a>`: (VISUAL) Increment each line an additional time (useful for making lists)
 
-Undolist:
+### Undolist
 
 - `:undol[ist]`: List the leafs in the undo tree
 - `g-`: Previous leaf in undo tree
@@ -215,6 +236,7 @@ Undolist:
 
 - `z=`:  Spelling suggestions
 - `zg`:  Mark word as good (add to good word list)
+    - Add a count to specify which spellfile (e.g. `2zg` for local spellfile)
 - `zw`:  Mark word as wrong (add to wrong word list)
 - `zug`: Undo `zg`/`zw`, remove word from spellfile
 
@@ -403,7 +425,6 @@ A file explorer that lets you browse and edit the filesystem as if it was a regu
     - `zO`: Open all folds under the cursor recursively. Folds that don't contain the cursor line are unchanged.
     - `zc`: Close one fold under the cursor. Accepts count (e.g. `3zc`)
     - `zC`: Close all folds under the cursor recursively. Folds that don't contain the cursor line are unchanged.
-
 - `:set foldlevel/fdl`: Get/set the foldlevel of the current buffer
     - e.g. `:set fdl=5`: Fold entire file at depth 5. Now you can use `zm`/`zr` to increase/decrease folding.
 
@@ -411,22 +432,22 @@ A file explorer that lets you browse and edit the filesystem as if it was a regu
 
 A special buffer for showing a list of locations/files e.g as the results of a search.
 
-- `:cope[n]`:  Open the quickfix list window.
-- `:ccl[ose]`: Close the quickfix list window.
-- `:cn[ext]`:  Go to the next item on the list.
-- `:cp[rev]`:  Go to the previous item on the list.
-- `:cfir[st]`: Go to the first item on the list.
-- `:cla[st]`:  Go to the last item on the list.
-- `:cc <n>`:   Go to the nth item.
+- `:cope[n]`:  Open the quickfix list window
+- `:ccl[ose]`: Close the quickfix list window
+- `:cn[ext]`:  Go to the next quickfix entry
+- `:cp[rev]`:  Go to the previous quickfix entry
+- `:cfir[st]`: Go to the first quickfix entry
+- `:cla[st]`:  Go to the last quickfix entry
+- `:cc <n>`:   Go to the nth item
 
 Keybinds:
 
-- `gO`: File outline (if supported, e.g. markdown, help).
-- `]q`: Jump to next in quickfix list.
-- `[q`: Jump to prev in quickfix list.
-- `]Q`: Jump to first in quickfix list.
-- `[Q`: Jump to last in quickfix list.
-- Custom keybinds sit under the `<leader>c` prefix.
+- `gO`: File outline (if supported, e.g. markdown, help)
+- `]q`: Jump to next quickfix entry
+- `[q`: Jump to prev quickfix entry
+- `]Q`: Jump to last quickfix entry
+- `[Q`: Jump to first quickfix entry
+- Custom keybinds sit under the `<leader>c` prefix
 
 The location list also behaves similarly but only stores locations for the current window. The commands to use it are the same, replacing the first `c` with `l` (e.g. `:lopen`, `]l`).
 
@@ -624,6 +645,7 @@ Go forward/backward with square brackets (similar to `tpope/vim-unimpaired`).
 - `i`: Indentation change
 - `j`: Jump in jumplist (current buffer)
 - `l`: Location list (now built-in)
+- `m`: Multicursor location
 - `o`: Old files
 - `q`: Quickfix list (now built-in)
 - `w`: Window (current tab)

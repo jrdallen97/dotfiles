@@ -9,6 +9,11 @@ require('which-key').setup {
 
   icons = { mappings = vim.g.have_nerd_font },
 
+  plugins = {
+    -- Don't intercept `z=`
+    spelling = { enabled = false },
+  },
+
   -- Document existing key chains
   spec = {
     { '<leader>c', group = 'Quickfix' },

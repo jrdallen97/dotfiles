@@ -49,12 +49,11 @@ require('dial.config').augends:register_group {
   },
 }
 
-local map = function(lhs, rhs, desc)
-  return vim.keymap.set({ 'n', 'x' }, lhs, rhs, { desc = 'Dial: ' .. desc })
+local map = vim.keymap.set
+-- stylua: ignore
+do
+  map({ 'n', 'x' }, '<C-a>',  '<Plug>(dial-increment)',   { desc = 'Increment' })
+  map({ 'n', 'x' }, '<C-x>',  '<Plug>(dial-decrement)',   { desc = 'Decrement' })
+  map({ 'x' },      'g<C-a>', '<Plug>(dial-g-increment)', { desc = 'gIncrement' })
+  map({ 'x' },      'g<C-x>', '<Plug>(dial-g-decrement)', { desc = 'gDecrement' })
 end
-
--- Register keybinds
-map('<C-a>', '<Plug>(dial-increment)', 'Increment')
-map('<C-x>', '<Plug>(dial-decrement)', 'Decrement')
-map('g<C-a>', '<Plug>(dial-g-increment)', 'gIncrement')
-map('g<C-x>', '<Plug>(dial-g-decrement)', 'gDecrement')
