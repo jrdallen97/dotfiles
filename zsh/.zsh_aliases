@@ -181,6 +181,8 @@ alias gpsup='git push -u origin $(git_current_branch)'
 # git rebase
 alias grb='git rebase'
 alias grod='git rebase -i origin/$(git_default_branch)'
+# git reset
+alias gre='git reset'
 # git restore - discard unstaged changes
 alias grs='git restore'
 # git status

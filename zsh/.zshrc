@@ -40,6 +40,9 @@ fi
 # Make less a little nicer
 export LESS='-RiF --mouse --wheel-lines=3'
 
+# Include hidden files in ripgrep searches.
+export RIPGREP_CONFIG_PATH="${RIPGREP_CONFIG_PATH:-$HOME/.ripgreprc}"
+
 # Load my aliases (and some functions)
 [[ -r "$HOME/.zsh_aliases" ]] && source "$HOME/.zsh_aliases"
 # Load optional configs
