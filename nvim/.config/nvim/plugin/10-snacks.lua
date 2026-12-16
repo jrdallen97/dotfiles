@@ -26,7 +26,8 @@ require('snacks').setup {
   -- A modern fuzzy-finder to navigate the Neovim universe
   -- See `:help snacks-picker` and `:help snacks-picker-setup`
   picker = {
-    ui_select = false,
+    -- Use snacks picker for `vim.ui.select`
+    ui_select = true,
 
     layout = {
       -- Default to fullscreen (can still be overridden by source or at call level)
@@ -131,6 +132,18 @@ require('snacks').setup {
     sort = { 'added' },
   },
 }
+
+-- Snacks can pass fractional float dimensions to Neovim.
+-- It is genuinely insane that I need to do this when there's been an issue open for more than a year:
+-- https://github.com/folke/snacks.nvim/issues/2539
+local win = require 'snacks.win'
+local win_opts = win.win_opts
+function win:win_opts()
+  local opts = win_opts(self)
+  opts.height = math.floor(opts.height)
+  opts.width = math.floor(opts.width)
+  return opts
+end
 
 local map = vim.keymap.set
 local cmd = vim.api.nvim_create_user_command

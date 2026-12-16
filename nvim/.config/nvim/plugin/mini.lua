@@ -1,8 +1,5 @@
 local map = vim.keymap.set
 
--- Use mini.pick for built-in selection menus.
-vim.ui.select = require('mini.pick').ui_select
-
 -- Better Around/Inside textobjects
 --
 -- Examples:
