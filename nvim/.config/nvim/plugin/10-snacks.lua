@@ -15,11 +15,6 @@ local grep = {
 -- 🍿 A collection of QoL plugins for Neovim
 -- Snacks doesn't let you call `setup` more than once, so we need to do all our setup here :/
 require('snacks').setup {
-  -- A file explorer for snacks (actually a picker in disguise)
-  explorer = {
-    replace_netrw = false,
-  },
-
   -- Replace input prompts with a fancy modal (see `:h vim.ui.input`)
   input = {},
 
@@ -64,16 +59,18 @@ require('snacks').setup {
       grep = grep,
       grep_word = grep,
       grep_buffers = grep,
-      explorer = {
-        hidden = true,
-        auto_close = false,
-        layout = { fullscreen = false },
-      },
       colorschemes = {
         layout = { preset = 'select', fullscreen = false, hidden = {} },
       },
       icons = {
         layout = { preset = 'select', fullscreen = false },
+        confirm = function(picker, item)
+          picker:close()
+          if item then
+            -- Default behaviour puts the icon before the cursor; put it after instead & tell cursor to "follow"
+            vim.api.nvim_put({ item.icon }, 'c', true, true)
+          end
+        end,
       },
     },
 
@@ -156,6 +153,3 @@ cmd('GitBrowse', 'lua Snacks.gitbrowse()', { desc = 'Open file in browser' })
 
 -- Set up notifier
 cmd('Notifications', 'lua Snacks.notifier.show_history()', { desc = 'Notification history' })
-
--- Set up explorer
-map('n', '\\', '<cmd>lua Snacks.explorer()<cr>', { desc = 'File Explorer' })

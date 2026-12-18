@@ -547,7 +547,7 @@ Provided by `saghen/blink.cmp`.
     - `<leader>h`: Help (reference, misc)
     - `<leader>f`: Find files/directories
     - `<leader>s`: String search
-    - `<leader>d`: Search for diagnostics/errors
+    - `<leader>d`: Diagnostics/errors
 
 Picker shortcuts:
 
@@ -572,26 +572,6 @@ Picker shortcuts:
     - `?`: Toggle help
     - `a`/`i`: Refocus input
     - `<Esc>`/`q`: Cancel/close picker
-
-### Snacks explorer
-
-- `\`: Toggle file explorer
-- `r`: Rename
-- `c`: Copy
-- `p`: Paste
-- `o`: Open (system)
-- `m`: Move selected to dir under cursor
-- `<Tab>`: Toggle selected
-- `<C-c>`: Change directory here (`cd`)
-- `<BS>` : Show parent directory (does not `cd`)
-- `H`: Toggle hidden
-- `I`: Toggle ignored
-- `Z`: Collapse all
-- `]g`/`[g`: Next/prev file with git changes (new/modified)
-- `]d`/`[d`: Next/prev file with diagnostics (any)
-- `]w`/`[w`: Next/prev file with diagnostics (warn)
-- `]e`/`[e`: Next/prev file with diagnostics (error)
-- `<C-t>`: Open terminal here
 
 ## Mini
 

@@ -21,7 +21,13 @@ do
     anti_conceal = on,
     bullet = on,
     checkbox = on,
-    code = on,
+    code = {
+      enabled = true,
+      conceal_delimiters = false,
+      language = false,
+      border = 'none',
+      background_inset = 0,
+    },
     dash = on,
 
     -- Disable most features

@@ -1,15 +1,14 @@
--- Set up picker
-local picker = Snacks.picker
+local p = Snacks.picker
 
 -- Add shorthands for some longer picker invocations
 local errors_buffer = function()
-  picker.diagnostics_buffer { severity = vim.diagnostic.severity.ERROR }
+  p.diagnostics_buffer { severity = vim.diagnostic.severity.ERROR }
 end
 local errors = function()
-  picker.diagnostics { severity = vim.diagnostic.severity.ERROR }
+  p.diagnostics { severity = vim.diagnostic.severity.ERROR }
 end
 local directories = function()
-  picker.files {
+  p.files {
     cmd = 'fd',
     args = { '--type', 'd' },
     transform = function(item)
@@ -21,15 +20,15 @@ local directories = function()
   }
 end
 local local_files = function()
-  picker.files { cwd = vim.fn.expand '%:p:h' }
+  p.files { cwd = vim.fn.expand '%:p:h' }
 end
 local local_grep = function()
-  picker.grep { cwd = vim.fn.expand '%:p:h' }
+  p.grep { cwd = vim.fn.expand '%:p:h' }
 end
 local grep_WORD = function()
-  picker.grep_word {
-    search = function(p)
-      return p.visual and p.visual.text or vim.fn.expand '<cWORD>'
+  p.grep_word {
+    search = function(picker)
+      return picker.visual and picker.visual.text or vim.fn.expand '<cWORD>'
     end,
   }
 end
@@ -42,49 +41,47 @@ end
 -- stylua: ignore
 do
   -- Misc
-  map('<leader><leader>', picker.buffers,    'Switch buffers')
-  map('<leader>/',        picker.lines,      'This buffer')
-  map('<leader>gg',       picker.git_status, 'Status')
-  map('<leader>fr',       picker.resume,     'Resume previous search')
-  map('<leader>sr',       picker.resume,     'Resume previous search')
+  map('<leader><leader>', p.buffers,    'Switch buffers')
+  map('<leader>/',        p.lines,      'This buffer')
+  map('<leader>gg',       p.git_status, 'Status')
+  map('<leader>fr',       p.resume,     'Resume previous search')
+  map('<leader>sr',       p.resume,     'Resume previous search')
 
   -- Search Help
-  map('<leader>hh', picker.help,         'Help')
-  map('<leader>hc', picker.commands,     'Commands')
-  map('<leader>hk', picker.keymaps,      'Keybinds')
-  map('<leader>hp', picker.pickers,      'Pickers')
-  map('<leader>ht', picker.colorschemes, 'Themes/colourschemes')
-  map('<leader>hi', picker.icons,        'Icons/emojis')
+  map('<leader>hh', p.help,         'Help')
+  map('<leader>hc', p.commands,     'Commands')
+  map('<leader>hk', p.keymaps,      'Keybinds')
+  map('<leader>hp', p.pickers,      'Pickers')
+  map('<leader>ht', p.colorschemes, 'Themes/colourschemes')
+  map('<leader>hi', p.icons,        'Icons/emojis')
 
   -- Find files/directories
-  map('<leader>ff', picker.files,  'Global (all files)')
-  map('<leader>fl', local_files,   'Local (current dir)')
-  map('<leader>fo', picker.recent, 'Oldfiles (recent files)')
-  map('<leader>fd', directories,   'Directories')
-  map('<leader>fs', picker.smart,  'Smart')
+  map('<leader>ff', p.files,     'Global (all files)')
+  map('<leader>fl', local_files, 'Local (current dir)')
+  map('<leader>fo', p.recent,    'Oldfiles (recent files)')
+  map('<leader>fd', directories, 'Directories')
 
   -- Search for strings (lines, contents, etc)
-  map('<leader>ss', picker.grep,         'Global (all files)')
-  map('<leader>sl', local_grep,          'Local (current dir)')
-  map('<leader>st', picker.lines,        'This buffer')
-  map('<leader>sb', picker.grep_buffers, 'All buffers')
-
-  -- Search for diagnostics/errors
-  map('<leader>dd', picker.diagnostics_buffer, 'Diagnostics (buffer)')
-  map('<leader>dD', picker.diagnostics,        'Diagnostics (global)')
-  map('<leader>de', errors_buffer,             'Errors (buffer)')
-  map('<leader>dE', errors,                    'Errors (global)')
+  map('<leader>ss', p.grep,         'Global (all files)')
+  map('<leader>sl', local_grep,     'Local (current dir)')
+  map('<leader>sb', p.grep_buffers, 'All buffers')
 
   -- Search for current word/visual selection
-  map('<leader>sw', picker.grep_word, 'Current word', { 'n', 'x' })
-  map('<leader>sW', grep_WORD,        'Current WORD', { 'n', 'x' })
+  map('<leader>sw', p.grep_word, 'Current word', { 'n', 'x' })
+  map('<leader>sW', grep_WORD,   'Current WORD', { 'n', 'x' })
+
+  -- Diagnostics/errors
+  map('<leader>dd', p.diagnostics_buffer, 'Diagnostics (buffer)')
+  map('<leader>dD', p.diagnostics,        'Diagnostics (global)')
+  map('<leader>de', errors_buffer,        'Errors (buffer)')
+  map('<leader>dE', errors,               'Errors (global)')
 
   -- Search/Find within my nvim config
   local config = vim.fn.stdpath 'config'
-  map('<leader>fv', function() picker.files { cwd = config } end, 'Vim config')
-  map('<leader>sv', function() picker.grep  { cwd = config } end, 'Vim config')
+  map('<leader>fv', function() p.files { cwd = config } end, 'Vim config')
+  map('<leader>sv', function() p.grep  { cwd = config } end, 'Vim config')
 
   -- Search/Find within my notes directory
-  map('<leader>fn', function() picker.files { cwd = '~/notes' } end, 'Notes')
-  map('<leader>sn', function() picker.grep  { cwd = '~/notes' } end, 'Notes')
+  map('<leader>fn', function() p.files { cwd = '~/notes' } end, 'Notes')
+  map('<leader>sn', function() p.grep  { cwd = '~/notes' } end, 'Notes')
 end
